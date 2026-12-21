@@ -161,6 +161,9 @@ function TenachYomiPopulateTable() {
   var table = document.getElementById("tableBody");
   var data = leapYear ? TenachYomiMeuberet : TenachYomiPeshuta;
   var monthsInYear = leapYear ? 13 : 12;
+  // monthNumber corresponds to what is returned by Intl.DateTimeFormat,
+  // where Tishri is 1, and months from Adar - Ellul change number between
+  // leap and non-leap years
   var monthNumber = 0;
 
   data.forEach((month) => {
