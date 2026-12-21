@@ -160,9 +160,15 @@ function MishmaraPopulateTable() {
 function TenachYomiPopulateTable() {
   var table = document.getElementById("tableBody");
   var data = leapYear ? TenachYomiMeuberet : TenachYomiPeshuta;
+  var monthsInYear = leapYear ? 13 : 12;
+  var monthNumber = 0;
 
   data.forEach((month) => {
     monthTitle = month[0];
+    monthNumber++;
+    if (monthNumber > monthsInYear) {
+      monthNumber = 1;
+    }
     dayOfMonth = month[1];
     readings = month[2];
     var header = document.createElement("tr");
@@ -178,6 +184,11 @@ function TenachYomiPopulateTable() {
       var tr = document.createElement("tr");
 
       var dayTd = document.createElement("td");
+
+      // Make an id that we can use afterwards to set focus on today's date
+      var dateID = dayOfMonth + "." + monthNumber;
+      dayTd.setAttribute("id", dateID);
+
       dayTd.innerHTML = dayOfMonth++;
       tr.appendChild(dayTd);
 
@@ -188,4 +199,15 @@ function TenachYomiPopulateTable() {
       table.appendChild(tr);
     });
   });
+
+  // Scroll to the table row corresponding to today's date
+  const dateOptions = { day: "numeric", month: "narrow"};
+  const date = new Date("2027-10-02");
+  const today = new Intl.DateTimeFormat('en-u-ca-hebrew', dateOptions)
+        .formatToParts(date);
+  const dd = today.find(part => part.type === 'day')?.value;
+  const mm = today.find(part => part.type === 'month')?.value;
+  dateID = dd + "." + mm;
+  document.getElementById(dateID).scrollIntoView({behavior: "smooth",
+                                                  block: "center"});
 }
