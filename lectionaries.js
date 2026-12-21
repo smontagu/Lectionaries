@@ -202,7 +202,7 @@ function TenachYomiPopulateTable() {
 
   // Scroll to the table row corresponding to today's date
   const dateOptions = { day: "numeric", month: "narrow"};
-  const date = new Date("2027-10-02");
+  const date = new Date();
   const today = new Intl.DateTimeFormat('en-u-ca-hebrew', dateOptions)
         .formatToParts(date);
   const dd = today.find(part => part.type === 'day')?.value;
