@@ -211,6 +211,6 @@ function TenachYomiPopulateTable() {
   const dd = today.find(part => part.type === 'day')?.value;
   const mm = today.find(part => part.type === 'month')?.value;
   dateID = dd + "." + mm;
-  document.getElementById(dateID).scrollIntoView({behavior: "smooth",
+  document.getElementById(dateID).scrollIntoView({behavior: "instant",
                                                   block: "center"});
 }
