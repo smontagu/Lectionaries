@@ -203,7 +203,10 @@ function TenachYomiPopulateTable() {
     });
   });
 
-  // Scroll to the table row corresponding to today's date
+  // Scroll to the table row corresponding to today's date.
+  // My original assumption was that the options should be
+  // {day: "numeric", month: "numeric"}" but that returned the month name.
+  // Perhaps this is a bug in Firefox, I didn't test other browsers
   const dateOptions = { day: "numeric", month: "narrow"};
   const date = new Date();
   const today = new Intl.DateTimeFormat('en-u-ca-hebrew', dateOptions)
