@@ -157,6 +157,28 @@ function MishmaraPopulateTable() {
   });
 }
 
+// Update the date
+function UpDate() {
+  const date = new Date();
+  document.getElementById('DateText').innerHTML =
+    new Intl.DateTimeFormat('he-il', {calendar: 'hebrew',
+                                      dateStyle: 'long'}).format(date);
+
+  // Scroll to the table row corresponding to today's date.
+  // My original assumption was that the options should be
+  // {day: "numeric", month: "numeric"}" but that returned the month name.
+  // Perhaps this is a bug in Firefox, I didn't test other browsers
+  const today = new Intl.DateTimeFormat('en-US', { calendar: 'hebrew',
+                                                   day: 'numeric',
+                                                   month: 'narrow'})
+                                       .formatToParts(date);
+  const dd = today.find(part => part.type === 'day')?.value;
+  const mm = today.find(part => part.type === 'month')?.value;
+  dateID = dd + "." + mm;
+  document.getElementById(dateID).scrollIntoView({behavior: "instant",
+                                                  block: "center"});
+}
+
 function TenachYomiPopulateTable() {
   var table = document.getElementById("tableBody");
   var data = leapYear ? TenachYomiMeuberet : TenachYomiPeshuta;
@@ -203,17 +225,5 @@ function TenachYomiPopulateTable() {
     });
   });
 
-  // Scroll to the table row corresponding to today's date.
-  // My original assumption was that the options should be
-  // {day: "numeric", month: "numeric"}" but that returned the month name.
-  // Perhaps this is a bug in Firefox, I didn't test other browsers
-  const dateOptions = { day: "numeric", month: "narrow"};
-  const date = new Date();
-  const today = new Intl.DateTimeFormat('en-u-ca-hebrew', dateOptions)
-        .formatToParts(date);
-  const dd = today.find(part => part.type === 'day')?.value;
-  const mm = today.find(part => part.type === 'month')?.value;
-  dateID = dd + "." + mm;
-  document.getElementById(dateID).scrollIntoView({behavior: "instant",
-                                                  block: "center"});
+  UpDate();
 }
